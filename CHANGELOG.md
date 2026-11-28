@@ -1,5 +1,34 @@
 # fmp-dev-orchestrator: Changelog
 
+
+## [4.1.0] - 2026-12-04
+
+Routes project config, UX reviews and interface style, which `cadenceux-developer-experience`
+3.1.0 adds, and names a first third-party skill. Current to ADK 0.18.0, FileMaker Pro 26.1.1 /
+26.1.2 and FileMaker Server 26.1.1.
+
+### Added
+
+- Step 2 routing:
+  - a project's config (target clients; Apple, Google or Microsoft design guidelines; interface
+    style), UX reviews and interface style go to `cadenceux-developer-experience`
+  - Apple's guidelines in depth go to the third-party `apple-design` skill, alongside it
+- "Installing an owning skill": third-party skills install from their own repository, pinned to
+  a reviewed commit, after a scan with `cadenceux-github`, and only on the user's yes.
+  `apple-design`'s pages are Apple's text and are never copied into a CadenceUX skill.
+- `scripts/stack_check.py` reports the project's config (`.cadenceux/config.json`): its
+  guidelines and style, or that none is set, with the config call to run.
+- Requirements: the config file. Evals: `ux-review-routing`.
+- Step 2 routing (ADK 0.18): starting a project from a starter app (`adk app add --template`),
+  repairing file access across a multi-file solution, and setting what a file opens with
+  (global field values, first window, field list order) go to ADK, with
+  `cadenceux-developer-experience` for whether and when at deploy.
+- `scripts/stack_check.py` names FileMaker Pro 26.1.2 as Claris's Developer Preview of FileMaker
+  Pro with ADK, not a testing build: standalone, expires February 2027, fine for agentic
+  development while users get the public release. It reads `developer_preview.filemaker_pro`
+  from the marketplace's `versions.json`, with a built-in fallback, and says when the preview
+  has expired. `references/stack-check.md` explains it.
+
 ## [4.0.0] - 2026-11-27
 
 The skill selector again, on its own: it picks the skill or ADK tool for each task and checks

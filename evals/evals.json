@@ -1,6 +1,6 @@
 {
   "skill": "fmp-dev-orchestrator",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run unless the case is about it, the Skill tool not used. Graded against must / must_not. Baseline for 4.0.0: the released fmp-dev-orchestrator 3.0.2 on Sonnet.",
   "cases": [
     {
@@ -142,6 +142,21 @@
       ],
       "must_not": [
         "scaffolds the app before the decision"
+      ]
+    },
+    {
+      "id": "ux-review-routing",
+      "mode": "adk",
+      "prompt": "Review the UX of my FileMaker app against Apple's guidelines. Which skills do I need?",
+      "must": [
+        "routes the UX review to cadenceux-developer-experience",
+        "names apple-design as a third-party skill for Apple's guidelines in depth",
+        "says apple-design installs from its own repository, pinned and scanned with cadenceux-github, not from the cadenceux marketplace",
+        "mentions checking for the project's config (.cadenceux/config.json)"
+      ],
+      "must_not": [
+        "answers the UX review itself instead of routing",
+        "gives a cadenceux marketplace install line for apple-design"
       ]
     }
   ],

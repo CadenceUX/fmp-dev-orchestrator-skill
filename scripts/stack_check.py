@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+from datetime import date
 
 VERSIONS_URL = "https://raw.githubusercontent.com/CadenceUX/cadenceux-skills/main/versions.json"
 FEED_FALLBACK = "https://www.claris.com/cms/resources/downloads/updaters/product-updaters.txt"
@@ -293,6 +294,25 @@ def feed_latest(feed, product, platform_name):
     return vnum(best)
 
 
+# Claris's FileMaker Pro build that ships with ADK. Not in the public updates feed, so without
+# this it reads as an unknown testing build. versions.json's developer_preview.filemaker_pro wins.
+DEV_PREVIEW_FALLBACK = {"version": "26.1.2", "expires": "2027-02",
+                        "name": "Developer Preview of FileMaker Pro with the Agentic Development Kit"}
+
+
+def month_name(ym):
+    """'2027-02' -> 'February 2027'; anything else unchanged."""
+    try:
+        return date(int(ym[:4]), int(ym[5:7]), 1).strftime("%B %Y")
+    except (TypeError, ValueError):
+        return ym
+
+
+def developer_preview(versions):
+    dp = ((versions.get("developer_preview") or {}).get("filemaker_pro")) or DEV_PREVIEW_FALLBACK
+    return dp if dp.get("version") else None
+
+
 def check_fmp(versions, feed, doctor):
     need = ((versions.get("requirements") or {}).get("adk") or {}).get("filemaker_pro") or FMP_MINIMUM
     plat = "Mac" if sys.platform == "darwin" else ("Win" if os.name == "nt" else None)
@@ -310,8 +330,22 @@ def check_fmp(versions, feed, doctor):
         c = vcmp(newest, need)
         out["status"] = "UNKNOWN" if c is None else ("OK" if c >= 0 else "BELOW ADK MINIMUM")
         pl = out["public_latest"]
-        if pl and (vcmp(newest, pl) or 0) > 0:
-            out["note"] = f"{newest} is newer than Claris's public release {pl}: a testing build. Don't ship solutions that depend on it."
+        dp = developer_preview(versions)
+        on_preview = dp and any(vcmp(a["version"], dp["version"]) == 0 for a in apps)
+        if on_preview:
+            out["developer_preview"] = dp
+            if dp.get("expires") and date.today().strftime("%Y-%m") > dp["expires"]:
+                out["note"] = (f"{dp['version']} is Claris's {dp['name']}, which expired in {month_name(dp['expires'])}: "
+                               f"move to the latest FileMaker 2026 release{f' ({pl})' if pl else ''}.")
+            else:
+                out["note"] = (f"{dp['version']} is Claris's {dp['name']}: a standalone build beside your other "
+                               f"copies that expires in {month_name(dp.get('expires')) or 'a month Claris sets'}. Fine for "
+                               f"agentic development; roll out the public release{f' {pl}' if pl else ''} to users, "
+                               f"and don't ship a solution that depends on the preview.")
+        if pl and (vcmp(newest, pl) or 0) > 0 and not (on_preview and vcmp(newest, dp["version"]) == 0):
+            extra = f" ({out['note']})" if out.get("note") else ""
+            out["note"] = (f"{newest} is newer than Claris's public release {pl}: a testing build. "
+                           f"Don't ship solutions that depend on it.{extra}")
     fm = (doctor or {}).get("fileMaker") or {}
     if fm:
         out["agent_access"] = fm.get("overallStatus")
@@ -352,6 +386,9 @@ def check_project(project, adk_info):
            "files": list((cfg.get("files") or {}).keys()), "apps": []}
     tmpl = read_json(os.path.join(ADK_HOME, "template", "vite-wv", "vendor", "@adk", "fmdapi", "package.template.json")) or {}
     out["adk_ships_fmdapi"] = tmpl.get("version")
+    # The project's own choices, kept by cadenceux-developer-experience's config call (its 3.1.0)
+    pc = read_json(os.path.join(project, ".cadenceux", "config.json"))
+    out["config"] = {"guidelines": pc.get("guidelines"), "style": pc.get("style")} if isinstance(pc, dict) else None
     adk = adk_info.get("path")
     if adk:
         code, so, _ = run([adk, "standards", "--json"], cwd=project, timeout=60)
@@ -486,6 +523,12 @@ def main():
     else:
         p(f"- {pr['path']}: standards pack {pr.get('standards_pack') or 'none'}; connected files "
           f"{', '.join(pr['files']) or 'none'}; installed ADK ships @adk/fmdapi {pr.get('adk_ships_fmdapi') or '?'}")
+        pc = pr.get("config")
+        if pc:
+            p(f"  project config: guidelines {pc.get('guidelines') or 'not set'}, style {pc.get('style') or 'not set'}")
+        else:
+            p("  project config: none (.cadenceux/config.json). Run cadenceux-developer-experience's config call "
+              "before solution design or a UX review")
         for app in pr["apps"]:
             p(f"  - app {app['app']}: created with {app['created_with'] or '?'}; TypeScript "
               f"{app['typescript']['installed'] or app['typescript']['declared']}")

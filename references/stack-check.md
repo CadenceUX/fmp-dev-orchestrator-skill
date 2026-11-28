@@ -70,8 +70,12 @@ the harness hasn't picked up the upgrade yet: restart it. *An old ADT preview in
 
 **FileMaker Pro.** ADK needs FileMaker Pro 26.1 or later (the minimum comes from
 `versions.json` `requirements.adk.filemaker_pro`). Several versions installed side by side is
-normal; ADK uses the one that has the file open. A version newer than Claris's public release
-is a testing build: fine for development, but don't ship a solution that depends on it. If
+normal; ADK uses the one that has the file open. **FileMaker Pro 26.1.2** is Claris's Developer
+Preview of FileMaker Pro with ADK (`versions.json` `developer_preview.filemaker_pro`): a public,
+standalone build that isn't in the updates feed and expires in February 2027. The script names
+it as that, not as a testing build: fine for agentic development, while users get the public
+release (26.1.1). Any other version newer than Claris's public release is a testing build: fine
+for development, but don't ship a solution that depends on it. If
 `adk doctor` reports Agent Access off, relay its remediation (FileMaker Pro's Agent Access
 setting, with a port, 19080 by default) rather than inventing menu paths.
 

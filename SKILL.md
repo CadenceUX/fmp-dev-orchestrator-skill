@@ -16,7 +16,7 @@ compatibility: >-
   full stack check needs Python 3 and a shell; without one it checks skill versions only.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "4.0.0"
+  version: "4.1.0"
 ---
 
 # FileMaker Skill Orchestrator
@@ -34,6 +34,7 @@ code). Never answer catalog questions (syntax, plug-in functions) from training 
 | CLI | `python3` | `scripts/stack_check.py` | Claude Code or any harness with a shell |
 | CLI | `adk`, `filemaker` (ADK, optional) | ADK health, standards and project checks | Any harness with a shell |
 | CLI | `claude` | Installing an owning skill from the `cadenceux` marketplace, on the user's yes | Claude Code |
+| Path | `.cadenceux/config.json` in the project | Reporting the project's design guidelines and style, or that none is set | Claude Code |
 | API | `raw.githubusercontent.com`, `downloads.claris.com`, `www.claris.com` (public, no key) | `versions.json`, Claris's ADK manifest, Claris's updates feed | Any surface that can fetch |
 | Path | `~/.claude/plugins`, the Claude app's data folder, ADK's folder (`~/Library/Application Support/ADK` on macOS, `%LOCALAPPDATA%\ADK` on Windows) | Finding installed skills and ADK | Claude Code |
 
@@ -47,7 +48,9 @@ python3 <this skill's folder>/scripts/stack_check.py
 
 It compares installed CadenceUX skills with `versions.json`, checks ADK against Claris's ADK
 manifest and `adk doctor`, FileMaker Pro against ADK's minimum (26.1) and Claris's public
-release, and the ADK project in the working folder (its standards pack and web viewer apps).
+release, and the ADK project in the working folder (its standards pack, web viewer apps, and the
+project config in `.cadenceux/config.json`; when that's missing, say so and offer
+`cadenceux-developer-experience`'s config call before design or a UX review).
 Summarise in one or two lines unless something needs action; give the full report when asked
 "is my stack up to date". Never run an update, install or `adk components reconcile` without
 the user's yes. No shell: check skill versions only. Reading the results:
@@ -71,10 +74,13 @@ any harness: Claude Code, Cursor, Codex, Gemini CLI); or `adk --version` runs.
 | Task | Owner |
 |---|---|
 | Reading or changing the file: schema, scripts, layouts, value lists, custom functions, live SQL, running scripts | **ADK** (`fm-mcp-guide`, `fm-cli`) |
-| ADK projects and web viewer apps | **ADK** (`adk-project-setup`, `adk-webviewer-app`) |
+| ADK projects and web viewer apps, including starting one from a published starter app (`adk app add --template crm`, ADK 0.18+) | **ADK** (`adk-project-setup`, `adk-webviewer-app`) |
+| Repairing file access across a multi-file solution, and setting what a file opens with (global field values, first window, field list order) (ADK 0.18+) | **ADK** (`fm-cli`: the `authorization`, `globalFieldValue`, `firstWindow` and `fileOptions` catalogs); whether and when, at deploy, `cadenceux-developer-experience` |
 | Which naming and design rules apply, and following a standards pack | **ADK** (`filemaker-standards`, `adk standards`) |
 | How the work runs: which stage, the thinking hats, hand-backs, sprint plans and logs, the gates before deploy, estimates | **`cadenceux-developer-experience`** |
 | Decisions around the code: native or web viewer, ExecuteSQL or relationships or the Data API, FileMaker 26.0.3 and earlier, reviewing a system, linter tests, security and deployment review | **`cadenceux-developer-experience`** |
+| A project's config (target clients; Apple, Google or Microsoft design guidelines; interface style), UX reviews of where things live, setup, the workflow and the interface, and styling an interface in the CadenceUX look or a client's brand | **`cadenceux-developer-experience`** |
+| Apple's Human Interface Guidelines in depth, for a project configured for Apple | **`apple-design`** (third-party, not in the `cadenceux` marketplace: see below), alongside `cadenceux-developer-experience`'s UX review |
 | CadenceUX conventions, writing and reviewing scripts, a client's own standards | **`fmp-dev-design-patterns`** (with the `cadenceux` pack, `cadenceux-filemaker-standards@cadenceux`) |
 | Function and script step syntax, versions, platform support, FileMaker 26.1 additions, Data API, OData, ExecuteSQL, error codes | **`claris-filemaker-pro`** |
 | BaseElements (`BE_…`), MBS (`MBS ( "…" )`), bBox (`bBox_…`) functions | **`goya-be-plugin`**, **`monkeybread-mbs-plugin`**, **`beezwax-bbox-plugin`** |
@@ -95,6 +101,11 @@ For counts and versions, read the owning skill's `VERSION` and catalog `meta`, o
 `versions.json`; this table carries none.
 
 ## Installing an owning skill
+
+**Third-party skills** in the table don't install from the `cadenceux` marketplace. Install them
+from their own repository, pinned to a reviewed commit, after a scan with `cadenceux-github`, and
+only on the user's yes. `apple-design` is `github.com/dickwu/apple-design-skill` (MIT). Its pages
+are Apple's own text: read them, never copy them into a CadenceUX skill.
 
 Every CadenceUX skill in the table installs from the `cadenceux` marketplace. Whenever you name
 a skill to use, give its install line too, in case it isn't installed; don't answer in its place:
@@ -134,7 +145,7 @@ End every answer routed through this skill with:
 
 The stack check covers this skill: it reports the running copy against `versions.json`. With no
 shell, fetch `https://github.com/CadenceUX/fmp-dev-orchestrator-skill/raw/main/VERSION` once
-per session and, if it's newer than 4.0.0, start the answer with:
+per session and, if it's newer than 4.1.0, start the answer with:
 
 > ⚠️ **Skill update available:** this skill is v[installed]; v[latest] is at
 > https://github.com/CadenceUX/fmp-dev-orchestrator-skill/releases
