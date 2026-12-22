@@ -23,7 +23,7 @@ missing:
 | How the work runs (stages, hats, gates) and the decisions around the code | `cadenceux-developer-experience` |
 | Functions, script steps, error codes, Data API, OData, ExecuteSQL | `claris-filemaker-pro` |
 | CadenceUX conventions and patterns, client standards | `fmp-dev-design-patterns` with the [`cadenceux` pack](https://github.com/CadenceUX/cadenceux-filemaker-standards) |
-| BaseElements, MBS and bBox plug-ins | `goya-be-plugin`, `monkeybread-mbs-plugin`, `beezwax-bbox-plugin` |
+| BaseElements and MBS plug-ins | `goya-be-plugin`, `monkeybread-mbs-plugin` |
 | FileMaker Server and OttoFMS in Docker | `cadenceux-fms-docker-setup`, `cadenceux-ottofms-docker-setup` |
 | Server security checks | `cadenceux-fms-security` |
 | GitHub, and scanning skills before you install them | `cadenceux-github` |
