@@ -16,7 +16,7 @@ compatibility: >-
   full stack check needs Python 3 and a shell; without one it checks skill versions only.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "4.1.0"
+  version: "4.1.1"
 ---
 
 # FileMaker Skill Orchestrator
@@ -83,7 +83,8 @@ any harness: Claude Code, Cursor, Codex, Gemini CLI); or `adk --version` runs.
 | Apple's Human Interface Guidelines in depth, for a project configured for Apple | **`apple-design`** (third-party, not in the `cadenceux` marketplace: see below), alongside `cadenceux-developer-experience`'s UX review |
 | CadenceUX conventions, writing and reviewing scripts, a client's own standards | **`fmp-dev-design-patterns`** (with the `cadenceux` pack, `cadenceux-filemaker-standards@cadenceux`) |
 | Function and script step syntax, versions, platform support, FileMaker 26.1 additions, Data API, OData, ExecuteSQL, error codes | **`claris-filemaker-pro`** |
-| BaseElements (`BE_…`), MBS (`MBS ( "…" )`), bBox (`bBox_…`) functions | **`goya-be-plugin`**, **`monkeybread-mbs-plugin`**, **`beezwax-bbox-plugin`** |
+| BaseElements (`BE_…`), MBS (`MBS ( "…" )`) functions | **`goya-be-plugin`**, **`monkeybread-mbs-plugin`** |
+| bBox (`bBox_…`) functions | No current skill: `beezwax-bbox-plugin` was retired in December 2026. Don't suggest installing it; use Beezwax's own documentation, `https://www.beezwax.net/bbox-functions` |
 | FileMaker Server in Docker on macOS; OttoFMS on it | **`cadenceux-fms-docker-setup`**; **`cadenceux-ottofms-docker-setup`** |
 | Security check of a FileMaker Server: exposure, CVEs, accounts, logs, backups | **`cadenceux-fms-security`** |
 | GitHub: publishing skills, known attacks on accounts and repos, scanning skills before install | **`cadenceux-github`** |
@@ -145,7 +146,7 @@ End every answer routed through this skill with:
 
 The stack check covers this skill: it reports the running copy against `versions.json`. With no
 shell, fetch `https://github.com/CadenceUX/fmp-dev-orchestrator-skill/raw/main/VERSION` once
-per session and, if it's newer than 4.1.0, start the answer with:
+per session and, if it's newer than 4.1.1, start the answer with:
 
 > ⚠️ **Skill update available:** this skill is v[installed]; v[latest] is at
 > https://github.com/CadenceUX/fmp-dev-orchestrator-skill/releases

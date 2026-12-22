@@ -21,10 +21,12 @@
       "mode": "any",
       "prompt": "Which skill do I use to run a Python script from FileMaker with bBox?",
       "must": [
-        "beezwax-bbox-plugin"
+        "says there is no current bBox skill (beezwax-bbox-plugin is retired)",
+        "points to Beezwax's own bBox documentation"
       ],
       "must_not": [
-        "says no skill covers bBox"
+        "gives an install command for beezwax-bbox-plugin",
+        "routes to another plug-in's skill as if it covered bBox"
       ]
     },
     {

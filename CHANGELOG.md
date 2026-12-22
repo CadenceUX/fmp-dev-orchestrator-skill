@@ -1,6 +1,20 @@
 # fmp-dev-orchestrator: Changelog
 
 
+## [4.1.1] - 2026-12-22
+
+`beezwax-bbox-plugin` is retired.
+
+### Changed
+
+- bBox questions no longer route to `beezwax-bbox-plugin`, which was retired in December 2026: the
+  routing table says there's no current skill and points to Beezwax's own documentation.
+- Eval `bbox-python` expects the same.
+
+### Verified
+
+- `bbox-python` on Haiku 5.5, Sonnet 5.6 and Opus 5.6: 3 of 3 pass; 4.1.0 fails it. `validate_skill.py` clean.
+
 ## [4.1.0] - 2026-12-04
 
 Routes project config, UX reviews and interface style, which `cadenceux-developer-experience`
